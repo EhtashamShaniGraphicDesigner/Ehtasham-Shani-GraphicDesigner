@@ -2285,7 +2285,11 @@
       your next project.
     </p>
 
-    <form id="projectInquiryForm">
+   <form
+  id="projectInquiryForm"
+  action="https://formspree.io/f/xqedzjbg"
+  method="POST"
+>
 
       <div class="project-form-grid">
 
@@ -2965,17 +2969,41 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-// FORM SUBMISSION PLACEHOLDER
-// Email service is not connected yet.
 
-projectForm.addEventListener("submit", function(event) {
+// FORMSPREE FORM SUBMISSION
 
+projectForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  document.getElementById("projectFormStatus").textContent =
-    "Sorry, your message couldn't be sent. Please try again or contact me directly at ehtashamshaniofficial@gmail.com.";
+  const status = document.getElementById("projectFormStatus");
+  const submitButton = projectForm.querySelector('button[type="submit"]');
 
+  status.textContent = "Sending your inquiry...";
+  submitButton.disabled = true;
+
+  try {
+    const response = await fetch("https://formspree.io/f/xqedzjbg", {
+      method: "POST",
+      body: new FormData(projectForm),
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (response.ok) {
+      status.textContent = "Thank you! Your project inquiry has been sent successfully.";
+      projectForm.reset();
+    } else {
+      status.textContent = "Unable to send your inquiry. Please try again or email ehtashamshaniofficial@gmail.com.";
+    }
+
+  } catch (error) {
+    status.textContent = "Something went wrong. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+  }
 });
+
     
 </script>
 
