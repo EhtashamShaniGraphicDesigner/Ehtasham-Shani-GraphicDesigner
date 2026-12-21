@@ -484,7 +484,8 @@
        
   
  <!-- Career Application Form - Formspree -->
- <form
+<form
+    id="careerApplicationForm"
     action="https://formspree.io/f/mwlbrwen"
     method="POST"
     enctype="multipart/form-data"
@@ -496,13 +497,6 @@
         name="_subject"
         value="New Career Application - Ehtasham Shani Creative Digital Agency"
     >
-
-    <input
-        type="hidden"
-        name="_next"
-        value="https://ehtashamshani.com/thank-you.html"
-    >
-
 
 
             <!-- 1. Personal Information -->
@@ -3299,5 +3293,88 @@ lucide.createIcons();
 ...
 </script>
 
+    
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("careerApplicationForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "SUBMITTING...";
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                const successMessage = document.createElement("div");
+
+                successMessage.className =
+                    "glass p-10 md:p-16 rounded-[30px] border border-white/10 text-center space-y-5";
+
+                successMessage.innerHTML = `
+                    <div class="text-[#4ade80] text-5xl">✓</div>
+
+                    <h2 class="text-3xl md:text-5xl font-black uppercase italic text-white">
+                        Application <span class="text-[#ff6b4a]">Submitted!</span>
+                    </h2>
+
+                    <p class="text-gray-300 text-sm md:text-base">
+                        Thank you for your interest in joining
+                        Ehtasham Shani Creative Digital Agency.
+                    </p>
+
+                    <p class="text-gray-400 text-sm">
+                        Your application has been received successfully.
+                        Our team will review your details and contact you
+                        if your profile matches our requirements.
+                    </p>
+
+                    <p class="text-[#ff6b4a] text-xs font-bold uppercase tracking-widest">
+                        Thank You!
+                    </p>
+                `;
+
+                form.replaceWith(successMessage);
+                successMessage.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            } else {
+                throw new Error("Submission failed");
+            }
+
+        } catch (error) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+
+            let errorMessage = form.querySelector(".form-error-message");
+
+            if (!errorMessage) {
+                errorMessage = document.createElement("p");
+                errorMessage.className =
+                    "form-error-message text-red-400 text-sm text-center";
+                form.prepend(errorMessage);
+            }
+
+            errorMessage.textContent =
+                "Something went wrong. Please check your details and try again.";
+        }
+    });
+});
+</script>
 </body>
 </html>                
