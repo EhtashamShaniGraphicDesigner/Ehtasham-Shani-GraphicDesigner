@@ -481,14 +481,29 @@
             <p class="text-gray-400 text-sm mt-3 max-w-lg mx-auto">Fill out the detailed application form below to apply for open positions. Submissions will be sent directly to ehtashamshaniofficial@gmail.com.</p>
         </div>
 
-        <!-- Application Form (Integrated with Web3Forms for direct email delivery & auto-refresh) -->
-        <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data" class="space-y-12">
-            
-            <!-- Web3Forms Access Key & Configuration Hidden Inputs -->
-            <input type="hidden" name="redirect" value="https://ehtashamshani.com/thank-you.html">
-            <input type="hidden" name="subject" value="New Career Application - EhtashamShani Agency">
-            <input type="hidden" name="to" value="ehtashamshaniofficial@gmail.com">
-            <input type="hidden" name="redirect" value="">
+       
+  
+ <!-- Career Application Form - Formspree -->
+ <form
+    action="https://formspree.io/f/xqedzjbg"
+    method="POST"
+    enctype="multipart/form-data"
+    class="space-y-12"
+>
+    <!-- Formspree Configuration -->
+    <input
+        type="hidden"
+        name="_subject"
+        value="New Career Application - Ehtasham Shani Creative Digital Agency"
+    >
+
+    <input
+        type="hidden"
+        name="_next"
+        value="https://ehtashamshani.com/thank-you.html"
+    >
+
+
 
             <!-- 1. Personal Information -->
             <div class="glass p-6 md:p-10 rounded-[30px] border border-white/10 space-y-6">
