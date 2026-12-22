@@ -4437,3 +4437,15 @@ video {
         transition: none;
     }
 }
+
+/* Logo Branding Buttons */
+.branding-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.branding-actions .cs-btn {
+  margin: 0;
+}
