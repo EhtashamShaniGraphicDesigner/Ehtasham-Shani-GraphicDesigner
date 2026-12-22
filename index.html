@@ -3031,17 +3031,18 @@ projectForm.addEventListener("submit", async function(event) {
     
 </script>
 
+
 <!-- ========================================== -->
-<!-- COMPACT STATS SECTION WITH RE-TRIGGERABLE COUNTER -->
+<!-- COMPACT STATS SECTION WITH SEO-FRIENDLY COUNTERS -->
 <!-- ========================================== -->
 <section id="stats-section" class="py-8 md:py-12 px-6 md:px-24 bg-white border-y border-gray-200">
     <div class="max-w-7xl mx-auto">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            
+
             <!-- Stat Card 1 -->
             <div class="group rounded-2xl border border-white/10 bg-[#252525] p-5 md:p-6 flex flex-col justify-center items-center text-center transition-all duration-300 hover:border-[#ff6b4a] hover:bg-[#2e2e2e] hover:shadow-lg hover:shadow-[#ff6b4a]/10">
                 <h3 class="text-3xl md:text-4xl font-black italic tracking-tight text-white group-hover:text-[#ff6b4a] transition-colors">
-                    <span class="stat-number" data-target="5">0</span><span class="text-[#ff6b4a]">+</span>
+                    <span class="stat-number" data-target="5">5</span><span class="text-[#ff6b4a]">+</span>
                 </h3>
                 <p class="text-[9px] md:text-[10px] font-extrabold uppercase tracking-[0.2em] text-gray-400 mt-1.5 group-hover:text-white transition-colors">
                     Years Experience
@@ -3051,7 +3052,7 @@ projectForm.addEventListener("submit", async function(event) {
             <!-- Stat Card 2 -->
             <div class="group rounded-2xl border border-white/10 bg-[#252525] p-5 md:p-6 flex flex-col justify-center items-center text-center transition-all duration-300 hover:border-[#ff6b4a] hover:bg-[#2e2e2e] hover:shadow-lg hover:shadow-[#ff6b4a]/10">
                 <h3 class="text-3xl md:text-4xl font-black italic tracking-tight text-white group-hover:text-[#ff6b4a] transition-colors">
-                    <span class="stat-number" data-target="600">0</span><span class="text-[#ff6b4a]">+</span>
+                    <span class="stat-number" data-target="600">600</span><span class="text-[#ff6b4a]">+</span>
                 </h3>
                 <p class="text-[9px] md:text-[10px] font-extrabold uppercase tracking-[0.2em] text-gray-400 mt-1.5 group-hover:text-white transition-colors">
                     Projects Done
@@ -3061,7 +3062,7 @@ projectForm.addEventListener("submit", async function(event) {
             <!-- Stat Card 3 -->
             <div class="group rounded-2xl border border-white/10 bg-[#252525] p-5 md:p-6 flex flex-col justify-center items-center text-center transition-all duration-300 hover:border-[#ff6b4a] hover:bg-[#2e2e2e] hover:shadow-lg hover:shadow-[#ff6b4a]/10">
                 <h3 class="text-3xl md:text-4xl font-black italic tracking-tight text-white group-hover:text-[#ff6b4a] transition-colors">
-                    <span class="stat-number" data-target="5">0</span><span class="text-[#ff6b4a]">+</span>
+                    <span class="stat-number" data-target="5">5</span><span class="text-[#ff6b4a]">+</span>
                 </h3>
                 <p class="text-[9px] md:text-[10px] font-extrabold uppercase tracking-[0.2em] text-gray-400 mt-1.5 group-hover:text-white transition-colors">
                     Countries
@@ -3071,7 +3072,7 @@ projectForm.addEventListener("submit", async function(event) {
             <!-- Stat Card 4 -->
             <div class="group rounded-2xl border border-white/10 bg-[#252525] p-5 md:p-6 flex flex-col justify-center items-center text-center transition-all duration-300 hover:border-[#ff6b4a] hover:bg-[#2e2e2e] hover:shadow-lg hover:shadow-[#ff6b4a]/10">
                 <h3 class="text-3xl md:text-4xl font-black italic tracking-tight text-white group-hover:text-[#ff6b4a] transition-colors">
-                    <span class="stat-number" data-target="300">0</span><span class="text-[#ff6b4a]">+</span>
+                    <span class="stat-number" data-target="300">300</span><span class="text-[#ff6b4a]">+</span>
                 </h3>
                 <p class="text-[9px] md:text-[10px] font-extrabold uppercase tracking-[0.2em] text-gray-400 mt-1.5 group-hover:text-white transition-colors">
                     Happy Clients
@@ -3082,28 +3083,15 @@ projectForm.addEventListener("submit", async function(event) {
     </div>
 </section>
 
-
-<!-- Re-triggerable Counter Script -->
+<!-- SEO-Friendly Counter Animation -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const statsSection = document.getElementById("stats-section");
-    const statNumbers = document.querySelectorAll(".stat-number");
+    const statNumbers = document.querySelectorAll("#stats-section .stat-number");
 
     if (!statsSection || !statNumbers.length) return;
 
-    let isAnimating = false;
-    let animationFrames = [];
-
-    function resetCounters() {
-        animationFrames.forEach(frame => cancelAnimationFrame(frame));
-        animationFrames = [];
-
-        statNumbers.forEach(num => {
-            num.textContent = "0";
-        });
-
-        isAnimating = false;
-    }
+    let hasAnimated = false;
 
     function runCounter(el) {
         const target = Number(el.dataset.target);
@@ -3119,30 +3107,25 @@ document.addEventListener("DOMContentLoaded", function () {
             el.textContent = Math.ceil(target * progress);
 
             if (progress < 1) {
-                const frame = requestAnimationFrame(updateCounter);
-                animationFrames.push(frame);
+                requestAnimationFrame(updateCounter);
             } else {
                 el.textContent = target;
             }
         }
 
-        const frame = requestAnimationFrame(updateCounter);
-        animationFrames.push(frame);
+        requestAnimationFrame(updateCounter);
     }
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting && !isAnimating) {
-                isAnimating = true;
+            if (entry.isIntersecting && !hasAnimated) {
+                hasAnimated = true;
 
                 statNumbers.forEach(num => {
-                    num.textContent = "0";
                     runCounter(num);
                 });
-            }
 
-            if (!entry.isIntersecting) {
-                resetCounters();
+                observer.disconnect();
             }
         });
     }, {
@@ -3153,7 +3136,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-
+    
 <!-- ========================================== -->
 <!-- 3. AWARDS & RECOGNITION (SMOOTH MARQUEE)   -->
 <!-- ========================================== -->
@@ -4032,7 +4015,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <h2 class="text-4xl md:text-6xl font-black uppercase italic leading-tight mb-8">Behind <br> <span class="outline-text">The Lens &</span> <br> The Grid.</h2>
                 <p class="text-gray-400 text-md md:text-lg font-light leading-relaxed mb-8 max-w-lg">I am <span class="text-white font-medium">Ehtasham Shani</span>. a Karachi-based UI/UX and Graphic Designer helping businesses worldwide create meaningful digital experiences through website design, mobile app design, branding and visual communication.</p>
                 <div class="grid grid-cols-2 gap-8 mb-10">
-                    <div><h3 class="text-3xl font-bold text-[#ff6b4a]">50+</h3><p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Global Projects</p></div>
+                    <div><h3 class="text-3xl font-bold text-[#ff6b4a]">50+</h3><p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">International Projects</p></div>
                     <div><h3 class="text-3xl font-bold text-[#ff6b4a]">5+</h3><p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Years Experience</p></div>
                 </div>
                 <a href="about.html" class="inline-flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.3em] border-b-2 border-[#ff6b4a] pb-2 text-white hover:text-[#ff6b4a] transition-colors duration-300">Read Full Story</a>
