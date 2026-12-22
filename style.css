@@ -3936,3 +3936,7 @@ video {
 .mobile-nav-overlay {
     background-color: rgb(0 0 0 / 98%);
 }
+
+.to-\[\#0c0c0c\]\/92 {
+    --tw-gradient-to: rgb(12 12 12 / 92%);
+}
