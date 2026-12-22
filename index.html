@@ -6100,6 +6100,7 @@ targets.forEach(t => {
   ).matches;
 
   function showSlide(index) {
+    stopTimer();
     current = (index + slides.length) % slides.length;
 
     slides.forEach((slide, i) => {
