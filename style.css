@@ -3932,3 +3932,7 @@ video {
     line-height: 1.5rem;
   }
 }
+
+.mobile-nav-overlay {
+    background-color: rgb(0 0 0 / 98%);
+}
